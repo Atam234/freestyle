@@ -6,7 +6,7 @@ for k,p in {"BUNGEE":"bungee/files/bungee-latin-400-normal.woff2","BC600":"barlo
 sets=[]
 for l in (r/"src/rhymes.txt").read_text().splitlines():
     if l and l[0]!="#":
-        e,p=l.split("|");sets.append({"end":int(e),"p":p.split("/")})
+        h,p=l.split("|");e=h.split();sets.append({"end":int(e[0]),**({"r":1} if e[1:] else {}),"p":p.split("/")})
 js=(r/"tools/syllables.js").read_text().split("if(typeof module")[0].strip()
 s=s.replace("@@SYLLABLES@@",js).replace("@@SETS@@","[\n"+",\n".join(" "+json.dumps(x,ensure_ascii=False) for x in sets)+"\n]")
 for o in ("index.html","android/app/src/main/assets/index.html"):

@@ -110,7 +110,7 @@
 1|dulo ng kaguluhan/turo ng kahulugan/puso ng kasukdulan/bugso ng kapusukan
 2|hamon ng katapusan/sagot sa katanungan/abot ang kasagutan/anyo ng katauhan
 1|naglalakad sa dilim/nasasaktan ang dibdib/natatakpan ng tinik/nagsasara ang bibig
-2|nagaalab ang diwa/naglalaban ang bida/nagbabaga ang dila/nasasayang ang tinta
+2|nag-aalab ang diwa/naglalaban ang bida/nagbabaga ang dila/nasasayang ang tinta
 2|nagliliyab ang puso/naghihintay ang guro/nagbibilang ng pulso/nagbibigay ng punto
 2|lumalaban sa agos/tumatakas sa gapos/bumabagsak ang ayos/sumasagad ang galos
 2|sumasabog ang bala/tumatakbo ang bata/umaahon sa sala/bumabato ng tama
@@ -124,3 +124,107 @@
 1|mabigat na kahulugan/malinaw na kasukdulan/mahirap na kaguluhan/masigla na kapusukan
 1|matindi na kadiliman/malinis na kagitingan/mahigpit na katindihan/maliksi na kabilisan
 2|malawak na kalikasan/matagal na kahirapan/maalab na kasiyahan/masaklap na kahinaan
+# 1 pantig: huling pantig lang ang magkatugma ("huli")
+1 huli|sakit/damit/saglit/punit
+1 huli|galing/dating/lambing/libing
+1 huli|dilim/talim/itim/kulimlim
+1 huli|tinik/halik/sabik/putik
+1 huli|bibig/sahig/dinig/lamig
+1 huli|bilis/tamis/inis/nipis
+1 huli|ngiti/gabi/sandali/salapi
+1 huli|sigaw/galaw/sayaw/litaw
+1 huli|kamay/tulay/akbay/hiwalay
+1 huli|ulan/buwan/daan/sandalan
+1 huli|hibang/timbang/hakbang/abang
+1 huli|lahat/bigat/tapat/balat
+1 huli|anak/bagsak/tiyak/tatak
+1 huli|lakas/landas/wakas/itaas
+1 huli|dasal/dangal/mahal/kristal
+1 huli|sarap/ganap/harap/kislap
+1 huli|suntok/putok/tuktok/manok
+1 huli|tunog/lubog/hinog/kabog
+1 huli|ubos/lubos/agos/musmos
+1 huli|ginto/laro/tukso/bato
+1 huli|tanong/bulong/gulong/talong
+1 huli|kirot/sagot/kurot/abot
+1 huli|apoy/tuloy/langoy/amoy
+1 huli|taon/kahon/misyon/ngayon
+1 huli|asin/tingin/bituin/salamin
+# 2 pantig
+2|langit/galit/awit/kapit
+2|hari/labi/tali/pari
+2|bata/bala/tama/sala
+1|bakas/antas/batas/dahas
+2|bahay/palay/tagay/bagay
+1|mata/bansa/kanta/banta
+2|dila/diwa/bida/wika
+2|bihag/sinag/pilak/likas
+1|isa/gitna/hinga/digma
+1|kinang/silaw/hiyaw/ginaw
+2|himig/titig/tinig/bisig
+2|buhay/kulay/tunay/husay
+1|lupa/mukha/bulsa/tula
+2|sulat/gulat/sugat/unat
+2|luha/pusa/luma/una
+2|puso/ulo/guro/dulo
+2|usok/sulok/sunog/tulog
+1|dugo/bunso/gulo/kuko
+2|alon/lason/dahon/hamon
+2|tao/aso/amo/santo
+2|takot/balot/salot/sabog
+2|piso/bisyo/silo/tiro
+2|kilos/limot/simoy/silong
+2|kalye/arte/parte/klase
+2|metro/sentro/presyo/termo
+# 3 pantig
+2|kalaban/larawan/tahanan/paraan
+2|artista/balita/malisya/pabrika
+2|mahirap/malinaw/matibay/mailap
+1|matamis/katabi/kapatid/kapalit
+2|bayani/palagi/kahati/bahagi
+1|mabilis/matinik/masikip/maliit
+1|magulo/mabuo/madugo/mapuno
+2|mahusay/makulay/matulad/masukat
+1|malupit/masungit/maputi/maputik
+1|malayo/malabo/mabango/mabato
+1|malakas/mataas/marahas/madalas
+1|dinala/kinanta/himala/ginawa
+2|hustisya/pulisya/turista/ulila
+2|lumapit/kumapit/umawit/sumabit
+1|dumating/gumaling/lumambing/humalik
+1|tumakbo/lumayo/sumalo/tumalon
+1|sumigaw/bumigat/kumislap/lumitaw
+1|sumuntok/pumutok/lumubog/tumunog
+2|konsensya/sorpresa/promesa/kondesa
+2|sentensya/depensa/presensya/esensya
+2|misteryo/imperyo/tindero/kriteryo
+2|bombero/sombrero/konsyerto/torero
+1|koneksyon/proteksyon/koleksyon/propesyon
+1|depresyon/ekspresyon/eleksyon/seleksyon
+2|diskarte/gigante/brilyante/biyahe
+# 4 pantig
+2|kalawakan/kapalaran/kalayaan/karagatan
+2|kasalanan/karanasan/kabataan/karapatan
+1|kagandahan/kalakasan/kalamangan/kasamahan
+2|katanungan/kasagutan/katapusan/katauhan
+1|kaguluhan/kahulugan/kasukdulan/kapusukan
+1|kadiliman/kagitingan/kabilisan/katindihan
+2|kahirapan/kahinaan/kalikasan/kasiyahan
+2|abugado/barumbado/kalkulado/abusado
+2|respetado/reserbado/desperado/preserbado
+2|nominado/komplikado/kombinado/dominado
+2|enkantado/demandado/desmayado/rematado
+2|pasahero/kabalyero/panadero/babaero
+2|importante/ignorante/informante/libro't arte
+1|dedikasyon/destinasyon/meditasyon/estimasyon
+1|desperasyon/henerasyon/selebrasyon/rebelasyon
+1|inspirasyon/limitasyon/imitasyon/imbitasyon
+1|kompensasyon/operasyon/konsentrasyon/konserbasyon
+1|abilidad/pasilidad/aktibidad/agilidad
+1|realidad/mentalidad/legalidad/penalidad
+1|formalidad/moralidad/normalidad/lokalidad
+2|nasasayang/naglalaban/nag-aalab/naghahanap
+2|tumatakas/lumalaban/kumakasa/tumatama
+1|sumisigaw/bumibigat/kumikislap/lumilitaw
+1|sumusuntok/pumuputok/lumulubog/tumutunog
+2|lumalapit/kumakapit/umaawit/sumasabit

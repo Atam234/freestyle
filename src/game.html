@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tl"><head><meta charset="utf-8">
 <title>Multi-Bara</title>
-<meta name="claude:search" content="A Tagalog freestyle rap game with a beat, a bouncing ball and whole multisyllabic rhyme phrases of five to eight syllables. The player picks a syllable level and tempo, then raps each bar so it ends on the phrase shown. Bright flat colours change with every rhyme set. Also a rhyme trainer or rap practice tool, with links to freestyle videos.">
+<meta name="claude:search" content="A Tagalog freestyle rap game with a beat, a bouncing ball and 900 rhymes, from one syllable up to whole eight-syllable phrases. The player picks a syllable level and tempo, then raps each bar so it ends on the phrase shown. Bright flat colours change with every rhyme set. Also a rhyme trainer or rap practice tool, with links to freestyle videos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Bungee;src:url(data:font/woff2;base64,@@BUNGEE@@) format("woff2")}
@@ -14,7 +14,7 @@ canvas{display:block;width:calc(100% + 32px);margin:0 -16px;height:auto;cursor:p
 button,input{font:inherit;color:inherit}
 button{min-height:48px;border:3px solid #17120e;background:none;border-radius:10px;cursor:pointer;padding:0 12px}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px}
-.row{display:grid;grid-template-columns:2fr 1fr;grid-gap:8px;margin-top:10px}#lv{grid-template-columns:repeat(4,1fr) 1.5fr}
+.row{display:grid;grid-template-columns:2fr 1fr;grid-gap:8px;margin-top:10px}#lv{grid-template-columns:repeat(4,1fr)}#lv button:nth-child(n+9){grid-column:span 2}
 .row button{padding:0 4px;white-space:nowrap}h3{font:inherit;margin:14px 0 -6px}
 button[aria-pressed=true],#play{background:#17120e;color:#fff6e2}
 #play{font:24px Bungee,sans-serif}
@@ -37,14 +37,14 @@ li b{display:block;font-weight:800;font-size:21px;line-height:1.2;text-decoratio
 <section><div>
 <h2>Paano laruin</h2>
 <p>Isang bara, apat na bagsak. Punan mo ang simula ng bara, tapos isara mo sa pariralang nasa itim. Umiilaw ang bawat pantig sa mismong oras na dapat itong bigkasin, at tumatama sa ikaapat na bagsak ang pantig na may diin.</p>
-<p>May 500 parirala, 5 hanggang 8 pantig. Apat na bara ang magkakatugma bago magpalit ng kulay. Buong hanay ng patinig ang magkapareho, hindi lang ang huling pantig.</p>
+<p>May 900 tugma: 100 bawat level mula 1 hanggang 4 na pantig, at 500 parirala na 5 hanggang 8. Apat na bara ang magkakatugma bago magpalit ng kulay. Sa 1 pantig, dulo lang ng salita ang tugma. Mula 2 pataas, buong hanay ng patinig ang magkapareho.</p>
 <h2>Panoorin sa YouTube</h2><ul id="yt"></ul>
 </div></section>
 <script>
 @@SYLLABLES@@
-// From src/rhymes.txt. end = position of the stressed syllable from the end.
+// From src/rhymes.txt. end = position of the stressed syllable from the end; r = how many final syllables rhyme, when not all.
 const SETS=@@SETS@@;
-SETS.forEach(s=>{s.syl=s.p.map(syllables);s.n=s.syl[0].length});
+SETS.forEach(s=>{s.syl=s.p.map(syllables);s.n=s.r||s.syl[0].length});
 const COL=["#ffc61a","#ff6a45","#2cc9b8","#ff8fbd","#8fb8ff"],INK="#17120e",CREAM="#fff6e2";
 let bars=[];
 const build=sets=>{bars=sets.flatMap((s,k)=>s.syl.map(y=>({y,s,c:COL[k%COL.length]})))};
@@ -91,9 +91,10 @@ function draw(g,H,b,loop,bpm){
     const n=bar.y.length,st=n-bar.s.end;
     syls(g,bar.y,540,700,920,175,(s,k,x,w,y,font)=>{
       const dt=f-(3+(k-st)*.25),lit=dt>=0,hit=dt>=0&&dt<.25,up=hit?-16*(1-dt/.25):0;
-      const p=s.t==="ng"?-1:s.t.indexOf(s.v);let cx=x;
-      [...s.t].forEach((ch,j)=>{g.fillStyle=j===p||p<0?bar.c:CREAM;g.globalAlpha=lit||f<3-st*.25?1:.45;g.fillText(ch,cx,y+up);cx+=g.measureText(ch).width});
+      const rhymes=k>=n-bar.s.n,p=s.t==="ng"?-1:s.t.indexOf(s.v);let cx=x;
+      [...s.t].forEach((ch,j)=>{g.fillStyle=rhymes&&(j===p||p<0||bar.s.n===1&&j>p)?bar.c:CREAM;g.globalAlpha=lit||f<3-st*.25?1:.45;g.fillText(ch,cx,y+up);cx+=g.measureText(ch).width});
       g.globalAlpha=1;
+      if(!rhymes)return;
       if(k===st)rr(g,x+w/2-34,768,68,72,12,bar.c);
       g.font="800 58px BC";g.textAlign="center";g.fillStyle=k===st?INK:bar.c;g.fillText(s.v,x+w/2,822);g.textAlign="left";g.font=font;
     });
@@ -136,11 +137,11 @@ function master(ac){const c=ac.createDynamicsCompressor(),g=ac.createGain();c.th
 
 {
 const $=x=>document.getElementById(x),cv=$("c"),g=cv.getContext("2d"),bpm=$("bpm");
-const LV=[["5",5],["6",6],["7",7],["8",8],["Lahat",0]];
-let lv=4,ac=null,play=null,t0=0,next=0,timer=0;
-try{const o=JSON.parse(localStorage.multibara2||"{}");if(o.lv>=0&&o.lv<5)lv=o.lv;if(o.bpm)bpm.value=o.bpm}catch{}
-const save=()=>{try{localStorage.multibara2=JSON.stringify({lv,bpm:+bpm.value})}catch{}};
-const pool=()=>SETS.filter(s=>!LV[lv][1]||s.n===LV[lv][1]);
+const LV=[1,2,3,4,5,6,7,8].map(n=>[n,s=>s.n===n]).concat([["Multi (5–8)",s=>s.n>4],["Lahat",()=>true]]);
+let lv=8,ac=null,play=null,t0=0,next=0,timer=0;
+try{const old=JSON.parse(localStorage.multibara2||"{}"),o=localStorage.multibara3?JSON.parse(localStorage.multibara3):{lv:old.lv+4,bpm:old.bpm};if(o.lv>=0&&o.lv<10)lv=o.lv;if(o.bpm)bpm.value=o.bpm}catch{}
+const save=()=>{try{localStorage.multibara3=JSON.stringify({lv,bpm:+bpm.value})}catch{}};
+const pool=()=>SETS.filter(LV[lv][1]);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const beat=()=>60/bpm.value;
 let ground="";

@@ -1,6 +1,6 @@
 # Multi-Bara
 
-Larong freestyle sa Tagalog: 500 pariralang multisyllabic (125 set, 5 hanggang 8 pantig), may sariling beat.
+Larong freestyle sa Tagalog: 900 tugma (225 set, 1 hanggang 8 pantig; 500 sa mga ito ang 5 hanggang 8), may sariling beat.
 
 - `multi-bara.apk` – app para sa Android 8 pataas, naka-target sa Android 11 (API 30). Offline, walang permission.
 - `index.html` – ang parehong laro sa browser.
