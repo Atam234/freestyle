@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tl"><head><meta charset="utf-8">
+<title>Multi-Bara</title>
+<meta name="claude:search" content="A Tagalog freestyle rap game with a beat, a bouncing ball and whole multisyllabic rhyme phrases of five to eight syllables. The player picks a syllable level and tempo, then raps each bar so it ends on the phrase shown. Bright flat colours change with every rhyme set. Also a rhyme trainer or rap practice tool, with links to freestyle videos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Bungee;src:url(data:font/woff2;base64,@@BUNGEE@@) format("woff2")}
+@font-face{font-family:BC;font-weight:600;src:url(data:font/woff2;base64,@@BC600@@) format("woff2")}
+@font-face{font-family:BC;font-weight:800;src:url(data:font/woff2;base64,@@BC800@@) format("woff2")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#ffc61a;color:#17120e;font:600 19px/1.45 BC,"Arial Narrow",sans-serif;overflow-x:clip;transition:background .15s}
+main{max-width:560px;margin:auto;padding:0 16px 32px}
+canvas{display:block;width:calc(100% + 32px);margin:0 -16px;height:auto;cursor:pointer}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;border:3px solid #17120e;background:none;border-radius:10px;cursor:pointer;padding:0 12px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.row{display:flex;gap:8px;margin-top:10px}.row button{flex:1;padding:0 4px;white-space:nowrap}
+button[aria-pressed=true],#play{background:#17120e;color:#fff6e2}
+#play{flex:2;font:24px Bungee,sans-serif}
+label{display:grid;grid-template-columns:auto 1fr 5.5em;gap:12px;align-items:center;margin-top:10px;min-height:44px}
+input{width:100%;accent-color:#17120e}output{text-align:right}
+section{background:#17120e;color:#fff6e2;padding:36px 16px 48px}
+section>div{max-width:560px;margin:auto}
+h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+h2{font:28px/1.1 Bungee,sans-serif;margin:32px 0 10px}h2:first-child{margin-top:0}
+p{margin:0 0 12px}ul{list-style:none;margin:0;padding:0}
+li a{display:block;color:inherit;text-decoration:none;padding:12px 0;border-top:2px solid #51463b}
+li b{display:block;font-weight:800;font-size:21px;line-height:1.2;text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style></head><body>
+<main><h1>Multi-Bara, larong freestyle na multisyllabic</h1>
+<canvas id="c" width="1080" height="1400" role="img" aria-label="Ang kasalukuyang tugma at ang mga kasunod"></canvas>
+<div class="row"><button id="play">Simulan</button><button id="mix">Haluin</button></div>
+<div class="row" id="lv"></div>
+<label for="bpm">Bilis <input id="bpm" type="range" min="65" max="120" value="84"><output id="bo"></output></label>
+</main>
+<section><div>
+<h2>Paano laruin</h2>
+<p>Isang bara, apat na bagsak. Punan mo ang simula ng bara, tapos isara mo sa pariralang nasa itim. Umiilaw ang bawat pantig sa mismong oras na dapat itong bigkasin, at tumatama sa ikaapat na bagsak ang pantig na may diin.</p>
+<p>Apat na bara ang magkakatugma bago magpalit ng kulay. Buong hanay ng patinig ang magkapareho, hindi lang ang huling pantig.</p>
+<h2>Panoorin sa YouTube</h2><ul id="yt"></ul>
+</div></section>
+<script>
+// Rhyme sets. Hyphens split syllables; end = position of the stressed syllable from the end.
+const SETS=[
+ {end:2,p:["su-nog ang la-ngit","bu-hos ang ga-lit","gu-tom at sa-kit","lu-nod sa a-wit"]},
+ {end:2,p:["pi-nag-da-a-nan","ti-na-ta-wa-nan","hi-na-ha-nga-an","pi-nag-ba-ya-ran"]},
+ {end:1,p:["pi-so sa bul-sa","di-to nag-mu-la","gin-to ang tu-la","si-ko sa muk-ha"]},
+ {end:1,p:["ma-la-kas ang da-ting","ta-la-gang ma-ga-ling","ba-sag na sa-la-min","ha-tak ng pa-ta-lim"]},
+ {end:2,p:["bi-gat ng sen-ten-sya","ti-bay ng de-pen-sa","ki-nang ng pre-sen-sya","li-naw ng e-sen-sya"]},
+ {end:2,p:["u-tak a-bu-ga-do","bu-ngad ba-rum-ba-do","bu-hay kal-ku-la-do","su-lat na bu-ra-do"]},
+ {end:2,p:["ma-bi-gat na ka-ta-nu-ngan","ma-li-naw na ka-sa-gu-tan","ma-hi-rap na ka-ta-pu-san","ma-gi-las na ka-ta-u-han"]},
+ {end:2,p:["hi-ma-la ng ka-la-wa-kan","hi-wa-ga ng ka-pa-la-ran","bi-ya-ya ng ka-la-ya-an","bi-ha-sa sa ka-ra-ga-tan"]},
+ {end:2,p:["ki-na-ta-ta-ku-tan","pi-nag-la-la-ru-an","pi-nag-pa-pa-gu-ran","pi-nag-ta-ta-gu-an"]},
+ {end:2,p:["ma-i-lap ang tu-log","ma-ti-bay ang tu-hod","ma-li-naw ang pun-to","ma-bi-gat ang bu-hos"]}
+];
+const vowel=s=>s==="ng"?"a":s.match(/[aeiou]/)[0];
+const parse=s=>{const o=[];s.split(" ").forEach((w,i)=>w.split("-").forEach((x,j)=>o.push({t:x,sp:i>0&&j===0,v:vowel(x)})));return o};
+SETS.forEach(s=>{s.syl=s.p.map(parse);s.n=s.syl[0].length});
+const COL=["#ffc61a","#ff6a45","#2cc9b8","#ff8fbd","#8fb8ff"],INK="#17120e",CREAM="#fff6e2";
+let bars=[];
+const build=sets=>{bars=sets.flatMap((s,k)=>s.syl.map(y=>({y,s,c:COL[k%COL.length]})))};
+
+// Drawing: beat position b (0 = first beat of bar 0, negative = count-in)
+const rr=(g,x,y,w,h,r,f)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=f;g.fill()};
+const width=(g,y)=>{let w=0;for(const s of y)w+=g.measureText((s.sp?" ":"")+s.t).width;return w};
+function syls(g,y,cx,base,max,size,paint){
+  g.font=`800 ${size}px BC`;let w=width(g,y);
+  if(w>max){size*=max/w;g.font=`800 ${size}px BC`;w=width(g,y)}
+  let x=cx===null?80:cx-w/2;g.textAlign="left";
+  y.forEach((s,i)=>{if(s.sp)x+=g.measureText(" ").width;const sw=g.measureText(s.t).width;paint(s,i,x,sw,base);x+=sw});
+}
+function draw(g,H,b,loop,bpm){
+  const N=bars.length,off=(H-1400)/2*(H>1400?.8:0),count=b<0,done=!loop&&b>=N*4;
+  const bi=count?0:Math.min(Math.floor(b/4),1e9),i=done?N-1:bi%N,bar=bars[i],f=count?b+4:done?3.99:b-bi*4;
+  const bc=Math.floor(f),bf=f-bc;
+  g.fillStyle=bar.c;g.fillRect(0,0,1080,H);
+  g.save();g.globalAlpha=.10+.07*(1-bf);g.fillStyle="#fff";g.translate(540,off+660);
+  for(let k=0;k<12;k++){g.rotate(Math.PI/6);g.beginPath();g.moveTo(0,0);g.lineTo(2000,-250);g.lineTo(2000,250);g.fill()}
+  g.restore();g.save();g.translate(0,off);g.textBaseline="alphabetic";
+  g.fillStyle=INK;g.textAlign="left";g.font="68px Bungee";g.fillText("MULTI-BARA",55,125);
+  g.textAlign="right";g.font="800 46px BC";g.fillText(`${bar.s.n} pantig`,1025,93);
+  g.font="600 40px BC";g.fillText(`${i+1} / ${N}`,1025,138);
+  const X=k=>177+k*242;
+  for(let k=0;k<4;k++){
+    const on=k===bc&&!done;rr(g,X(k)-112,370,224,76,14,on?CREAM:k===3?INK:"rgba(23,18,14,.2)");
+    g.textAlign="center";g.font="800 46px BC";g.fillStyle=k===3&&!on?CREAM:INK;g.fillText(k===3?"tugma":k+1,X(k),423);
+  }
+  if(!done){const nx=bc===3?0:bc+1,bx=X(bc)+(X(nx)-X(bc))*bf,by=y=>345-4*(bc===3?150:115)*y*(1-y);
+    for(let q=5;q>=0;q--){const t=Math.max(0,bf-q*.03);g.globalAlpha=q?.13:1;g.beginPath();g.arc(X(bc)+(X(nx)-X(bc))*t,by(t),25,0,7);g.fillStyle=INK;g.fill()}
+    g.globalAlpha=1;g.beginPath();g.arc(bx-8,by(bf)-8,7,0,7);g.fillStyle=CREAM;g.fill()}
+  rr(g,40,480,1000,400,34,INK);
+  if(count){
+    g.fillStyle=CREAM;g.textAlign="center";
+    if(bc===0){g.font="800 130px BC";g.fillText("Humanda ka",540,725)}
+    else{g.font="250px Bungee";g.fillText(4-bc,540,770)}
+  }else if(done){
+    g.fillStyle=CREAM;g.textAlign="center";g.font="800 130px BC";g.fillText("Kinaya mo ba?",540,690);
+    g.font="600 58px BC";g.fillStyle=bar.c;g.fillText("I-duet mo ang freestyle mo",540,790);
+  }else{
+    const n=bar.y.length,st=n-bar.s.end;
+    syls(g,bar.y,540,700,920,175,(s,k,x,w,y)=>{
+      const dt=f-(3+(k-st)*.25),lit=dt>=0,hit=dt>=0&&dt<.25,up=hit?-16*(1-dt/.25):0;
+      const p=s.t==="ng"?-1:s.t.indexOf(s.v);let cx=x;
+      [...s.t].forEach((ch,j)=>{g.fillStyle=j===p||p<0?bar.c:CREAM;g.globalAlpha=lit||f<3-st*.25?1:.45;g.fillText(ch,cx,y+up);cx+=g.measureText(ch).width});
+      g.globalAlpha=1;const fo=g.font;
+      if(k===st)rr(g,x+w/2-34,768,68,72,12,bar.c);
+      g.font="800 58px BC";g.textAlign="center";g.fillStyle=k===st?INK:bar.c;g.fillText(s.v,x+w/2,822);g.textAlign="left";g.font=fo;
+    });
+  }
+  g.beginPath();g.rect(0,895,1080,505);g.clip();
+  const e=count||done||bi===0?0:Math.pow(1-Math.min(1,f/.5),3)*120;
+  if(!done)for(let q=0;q<5;q++){
+    const j=(count?0:i+1)+q;if(j>=N&&!loop)break;const r=bars[j%N],y=905+q*120+e;
+    rr(g,40,y,1000,108,20,r.c);g.lineWidth=5;g.strokeStyle=INK;g.stroke();
+    syls(g,r.y,null,y+79,830,80,(s,k,x,w,yy)=>{g.fillStyle=INK;g.fillText(s.t,x,yy)});
+    if(j%4===0){g.textAlign="right";g.font="800 38px BC";g.fillText("bagong tugma",1005,y+68)}
+  }
+  g.restore();return bar.c;
+}
+
+// Original beat, synthesised. One call schedules one bar.
+function kit(ac,out){
+  const nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=nb.getChannelData(0);let z=7;
+  for(let i=0;i<d.length;i++){z=(z*16807)%2147483647;d[i]=z/1073741823.5-1}
+  const env=(t,v,l)=>{const a=ac.createGain();a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.0008,t+l);a.connect(out);return a};
+  const noise=(t,v,l,type,fr)=>{const s=ac.createBufferSource(),q=ac.createBiquadFilter();s.buffer=nb;q.type=type;q.frequency.value=fr;s.connect(q).connect(env(t,v,l));s.start(t,0,l+.02)};
+  const tone=(t,v,l,type,fr,to,cut)=>{const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(fr,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+.09);
+    let n=o;if(cut){n=ac.createBiquadFilter();n.type="lowpass";n.frequency.value=cut;o.connect(n)}n.connect(env(t,v,l));o.start(t);o.stop(t+l+.02)};
+  const hz=m=>440*2**((m-69)/12);
+  const CH=[[38,[62,65,69,72]],[34,[62,65,69,74]],[31,[62,65,67,70]],[33,[61,64,67,70]]];
+  return(bar,t,beat)=>{
+    const at=s=>t+(s/4+(s%2?.05:0))*beat;
+    if(bar<0){for(let k=0;k<4;k++){tone(t+k*beat,.35,.09,"triangle",k===3?1320:880);noise(t+k*beat,.15,.04,"highpass",6000)}return}
+    const [root,ch]=CH[bar%4],fill=bar%4===3;
+    for(const s of bar%2?[0,3,7,10]:[0,7,10]){tone(at(s),.95,.32,"sine",150,46);noise(at(s),.12,.02,"lowpass",2500)}
+    for(const s of fill?[4,12,15]:[4,12]){const v=s===15?.25:.55;noise(at(s),v,.17,"highpass",1300);tone(at(s),v*.6,.1,"triangle",210,150)}
+    for(let s=0;s<16;s+=2)noise(at(s),s%4?.17:.1,s===14&&!fill?.2:.045,"highpass",7500);
+    if(bar%8>3)for(const s of [3,11])noise(at(s),.07,.03,"highpass",8500);
+    for(const [s,m,l] of [[0,0,.5],[3,0,.25],[7,12,.2],[10,0,.4],[14,7,.2]])tone(at(s),.42,l*beat*1.6,"triangle",hz(root+m),0,420);
+    for(const s of [0,6])ch.forEach((m,k)=>{tone(at(s)+k*.012,.075,s?.9:.7,"triangle",hz(m),0,1800);tone(at(s)+k*.012,.025,.35,"sine",hz(m+12))});
+    if(bar%8>3)[[8,3],[10,2],[13,1]].forEach(([s,k])=>tone(at(s),.07,.5,"sine",hz(ch[k]+12)));
+  };
+}
+function master(ac){const c=ac.createDynamicsCompressor(),g=ac.createGain();c.threshold.value=-14;c.ratio.value=4;g.gain.value=.8;g.connect(c).connect(ac.destination);return g}
+
+{
+const $=x=>document.getElementById(x),cv=$("c"),g=cv.getContext("2d"),bpm=$("bpm");
+const LV=[["5 pantig",5],["6 pantig",6],["8 pantig",8],["Lahat",0]];
+let lv=0,ac=null,play=null,t0=0,next=0,timer=0;
+try{const o=JSON.parse(localStorage.multibara||"{}");if(o.lv>=0&&o.lv<4)lv=o.lv;if(o.bpm)bpm.value=o.bpm}catch{}
+const save=()=>{try{localStorage.multibara=JSON.stringify({lv,bpm:+bpm.value})}catch{}};
+const pool=()=>SETS.filter(s=>!LV[lv][1]||s.n===LV[lv][1]);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const beat=()=>60/bpm.value;
+const show=b=>{document.body.style.background=draw(g,1400,b,true)};
+const idle=()=>show(0);
+function stop(){clearInterval(timer);timer=0;play=null;if(ac){ac.close();ac=null}$("play").textContent="Simulan";idle()}
+function start(){
+  ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume();play=kit(ac,master(ac));t0=ac.currentTime+.15;next=-1;
+  const feed=()=>{while(t0+(next+1)*4*beat()<ac.currentTime+1.2){play(next,t0+(next+1)*4*beat(),beat());next++}};
+  feed();timer=setInterval(feed,100);$("play").textContent="Itigil";
+  const loop=()=>{if(!ac)return;show(Math.max(-4,(ac.currentTime-t0)/beat()-4));requestAnimationFrame(loop)};loop();
+}
+const toggle=()=>ac?stop():start();
+const again=()=>{const on=!!ac;if(on)stop();if(on)start();else idle()};
+$("play").onclick=cv.onclick=toggle;
+$("mix").onclick=()=>{build(shuffle(pool()));again()};
+$("lv").innerHTML=LV.map((l,i)=>`<button data-i="${i}">${l[0]}</button>`).join("");
+const mark=()=>document.querySelectorAll("#lv button").forEach((b,i)=>b.setAttribute("aria-pressed",i===lv));
+$("lv").onclick=e=>{const b=e.target.closest("button");if(!b)return;lv=+b.dataset.i;mark();save();build(pool());again()};
+const bo=()=>{$("bo").textContent=bpm.value+" BPM"};
+bpm.oninput=bo;bpm.onchange=()=>{save();if(ac)again()};
+const YT=[
+ ["F3MFKmBVoSw","Loonie's Freestyle with Apekz & Smugglaz","Freestyle na Pinoy"],
+ ["-h6LscRsP0c","Loonie Top 10 Freestyle","Koleksyon ng punchline"],
+ ["atqv7aQDofs","Fliptop - Loonie Multisyllabic Rhyme Scheme","Multi sa battle rap"],
+ ["58DQhmVxB5E","Ano nga ba ang tinatawag na \"multi\"? - Jr.Thugg","Paliwanag sa Tagalog"],
+ ["gyIxD5K4lUo","FlipTop - Loonie/Abra vs Shehyee/Smugglaz","Dos por dos, battle at hindi freestyle"],
+ ["D6w8_JzRpyM","Harry Mack - Wordplay Wednesday #121","Freestyle gamit ang mga salita mula sa live chat"],
+ ["qHAg4lV1xN0","Freestyle Word Mixer","Freestyle game na may random words, Ingles"],
+ ["mYStF0goMWY","Freestyle rap with words, training beat #021","Beat na may mga salita, Ingles"]];
+$("yt").innerHTML=YT.map(y=>`<li><a href="https://www.youtube.com/watch?v=${y[0]}" target="_blank" rel="noopener"><b>${y[1].replace(/&/g,"&amp;")}</b>${y[2]}</a></li>`).join("");
+build(pool());mark();bo();idle();
+Promise.all(["68px Bungee","800 60px BC","600 40px BC"].map(f=>document.fonts.load(f))).then(()=>{if(!ac)idle()});
+}
+</script></body></html>
