@@ -8,7 +8,7 @@
 @font-face{font-family:BC;font-weight:600;src:url(data:font/woff2;base64,@@BC600@@) format("woff2")}
 @font-face{font-family:BC;font-weight:800;src:url(data:font/woff2;base64,@@BC800@@) format("woff2")}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:light;background:#ffc61a;color:#17120e;font:600 19px/1.45 BC,"Arial Narrow",sans-serif;overflow-x:clip;transition:background .15s}
+body{margin:0;color-scheme:light;background:#ffc61a;color:#17120e;font:600 19px/1.45 BC,"Arial Narrow",sans-serif;overflow-x:hidden}
 main{max-width:560px;margin:auto;padding:0 16px 32px}
 canvas{display:block;width:calc(100% + 32px);margin:0 -16px;height:auto;cursor:pointer}
 button,input{font:inherit;color:inherit}
@@ -27,7 +27,6 @@ h2{font:28px/1.1 Bungee,sans-serif;margin:32px 0 10px}h2:first-child{margin-top:
 p{margin:0 0 12px}ul{list-style:none;margin:0;padding:0}
 li a{display:block;color:inherit;text-decoration:none;padding:12px 0;border-top:2px solid #51463b}
 li b{display:block;font-weight:800;font-size:21px;line-height:1.2;text-decoration:underline;text-underline-offset:3px}
-@media(prefers-reduced-motion:reduce){body{transition:none}}
 </style></head><body>
 <main><h1>Multi-Bara, larong freestyle na multisyllabic</h1>
 <canvas id="c" width="1080" height="1400" role="img" aria-label="Ang kasalukuyang tugma at ang mga kasunod"></canvas>
@@ -57,8 +56,9 @@ const width=(g,y)=>{let w=0;for(const s of y)w+=g.measureText((s.sp?" ":"")+s.t)
 function syls(g,y,cx,base,max,size,paint){
   g.font=`800 ${size}px BC`;let w=width(g,y);
   if(w>max){size*=max/w;g.font=`800 ${size}px BC`;w=width(g,y)}
-  let x=cx===null?80:cx-w/2;g.textAlign="left";
-  y.forEach((s,i)=>{if(s.sp)x+=g.measureText(" ").width;const sw=g.measureText(s.t).width;paint(s,i,x,sw,base);x+=sw});
+  // Keep our own font string: Android 11's WebView drops the weight when g.font is read back.
+  const font=`800 ${size}px BC`;let x=cx===null?80:cx-w/2;g.textAlign="left";
+  y.forEach((s,i)=>{if(s.sp)x+=g.measureText(" ").width;const sw=g.measureText(s.t).width;paint(s,i,x,sw,base,font);x+=sw});
 }
 function draw(g,H,b,loop,bpm){
   const N=bars.length,off=(H-1400)/2*(H>1400?.8:0),count=b<0,done=!loop&&b>=N*4;
@@ -89,13 +89,13 @@ function draw(g,H,b,loop,bpm){
     g.font="600 58px BC";g.fillStyle=bar.c;g.fillText("I-duet mo ang freestyle mo",540,790);
   }else{
     const n=bar.y.length,st=n-bar.s.end;
-    syls(g,bar.y,540,700,920,175,(s,k,x,w,y)=>{
+    syls(g,bar.y,540,700,920,175,(s,k,x,w,y,font)=>{
       const dt=f-(3+(k-st)*.25),lit=dt>=0,hit=dt>=0&&dt<.25,up=hit?-16*(1-dt/.25):0;
       const p=s.t==="ng"?-1:s.t.indexOf(s.v);let cx=x;
       [...s.t].forEach((ch,j)=>{g.fillStyle=j===p||p<0?bar.c:CREAM;g.globalAlpha=lit||f<3-st*.25?1:.45;g.fillText(ch,cx,y+up);cx+=g.measureText(ch).width});
-      g.globalAlpha=1;const fo=g.font;
+      g.globalAlpha=1;
       if(k===st)rr(g,x+w/2-34,768,68,72,12,bar.c);
-      g.font="800 58px BC";g.textAlign="center";g.fillStyle=k===st?INK:bar.c;g.fillText(s.v,x+w/2,822);g.textAlign="left";g.font=fo;
+      g.font="800 58px BC";g.textAlign="center";g.fillStyle=k===st?INK:bar.c;g.fillText(s.v,x+w/2,822);g.textAlign="left";g.font=font;
     });
   }
   g.beginPath();g.rect(0,895,1080,505);g.clip();
@@ -143,7 +143,8 @@ const save=()=>{try{localStorage.multibara2=JSON.stringify({lv,bpm:+bpm.value})}
 const pool=()=>SETS.filter(s=>!LV[lv][1]||s.n===LV[lv][1]);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const beat=()=>60/bpm.value;
-const show=b=>{document.body.style.background=draw(g,1400,b,true)};
+let ground="";
+const show=b=>{const c=draw(g,1400,b,true);if(c!==ground)document.body.style.background=ground=c};
 const idle=()=>show(0);
 function stop(){clearInterval(timer);timer=0;play=null;if(ac){ac.close();ac=null}$("play").textContent="Simulan";idle()}
 function start(){
