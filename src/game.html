@@ -14,9 +14,10 @@ canvas{display:block;width:calc(100% + 32px);margin:0 -16px;height:auto;cursor:p
 button,input{font:inherit;color:inherit}
 button{min-height:48px;border:3px solid #17120e;background:none;border-radius:10px;cursor:pointer;padding:0 12px}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px}
-.row{display:flex;gap:8px;margin-top:10px}.row button{flex:1;padding:0 4px;white-space:nowrap}
+.row{display:grid;grid-template-columns:2fr 1fr;grid-gap:8px;margin-top:10px}#lv{grid-template-columns:repeat(4,1fr) 1.5fr}
+.row button{padding:0 4px;white-space:nowrap}h3{font:inherit;margin:14px 0 -6px}
 button[aria-pressed=true],#play{background:#17120e;color:#fff6e2}
-#play{flex:2;font:24px Bungee,sans-serif}
+#play{font:24px Bungee,sans-serif}
 label{display:grid;grid-template-columns:auto 1fr 5.5em;gap:12px;align-items:center;margin-top:10px;min-height:44px}
 input{width:100%;accent-color:#17120e}output{text-align:right}
 section{background:#17120e;color:#fff6e2;padding:36px 16px 48px}
@@ -31,38 +32,27 @@ li b{display:block;font-weight:800;font-size:21px;line-height:1.2;text-decoratio
 <main><h1>Multi-Bara, larong freestyle na multisyllabic</h1>
 <canvas id="c" width="1080" height="1400" role="img" aria-label="Ang kasalukuyang tugma at ang mga kasunod"></canvas>
 <div class="row"><button id="play">Simulan</button><button id="mix">Haluin</button></div>
-<div class="row" id="lv"></div>
+<h3>Ilang pantig ang tugma</h3><div class="row" id="lv"></div>
 <label for="bpm">Bilis <input id="bpm" type="range" min="65" max="120" value="84"><output id="bo"></output></label>
 </main>
 <section><div>
 <h2>Paano laruin</h2>
 <p>Isang bara, apat na bagsak. Punan mo ang simula ng bara, tapos isara mo sa pariralang nasa itim. Umiilaw ang bawat pantig sa mismong oras na dapat itong bigkasin, at tumatama sa ikaapat na bagsak ang pantig na may diin.</p>
-<p>Apat na bara ang magkakatugma bago magpalit ng kulay. Buong hanay ng patinig ang magkapareho, hindi lang ang huling pantig.</p>
+<p>May 500 parirala, 5 hanggang 8 pantig. Apat na bara ang magkakatugma bago magpalit ng kulay. Buong hanay ng patinig ang magkapareho, hindi lang ang huling pantig.</p>
 <h2>Panoorin sa YouTube</h2><ul id="yt"></ul>
 </div></section>
 <script>
-// Rhyme sets. Hyphens split syllables; end = position of the stressed syllable from the end.
-const SETS=[
- {end:2,p:["su-nog ang la-ngit","bu-hos ang ga-lit","gu-tom at sa-kit","lu-nod sa a-wit"]},
- {end:2,p:["pi-nag-da-a-nan","ti-na-ta-wa-nan","hi-na-ha-nga-an","pi-nag-ba-ya-ran"]},
- {end:1,p:["pi-so sa bul-sa","di-to nag-mu-la","gin-to ang tu-la","si-ko sa muk-ha"]},
- {end:1,p:["ma-la-kas ang da-ting","ta-la-gang ma-ga-ling","ba-sag na sa-la-min","ha-tak ng pa-ta-lim"]},
- {end:2,p:["bi-gat ng sen-ten-sya","ti-bay ng de-pen-sa","ki-nang ng pre-sen-sya","li-naw ng e-sen-sya"]},
- {end:2,p:["u-tak a-bu-ga-do","bu-ngad ba-rum-ba-do","bu-hay kal-ku-la-do","su-lat na bu-ra-do"]},
- {end:2,p:["ma-bi-gat na ka-ta-nu-ngan","ma-li-naw na ka-sa-gu-tan","ma-hi-rap na ka-ta-pu-san","ma-gi-las na ka-ta-u-han"]},
- {end:2,p:["hi-ma-la ng ka-la-wa-kan","hi-wa-ga ng ka-pa-la-ran","bi-ya-ya ng ka-la-ya-an","bi-ha-sa sa ka-ra-ga-tan"]},
- {end:2,p:["ki-na-ta-ta-ku-tan","pi-nag-la-la-ru-an","pi-nag-pa-pa-gu-ran","pi-nag-ta-ta-gu-an"]},
- {end:2,p:["ma-i-lap ang tu-log","ma-ti-bay ang tu-hod","ma-li-naw ang pun-to","ma-bi-gat ang bu-hos"]}
-];
-const vowel=s=>s==="ng"?"a":s.match(/[aeiou]/)[0];
-const parse=s=>{const o=[];s.split(" ").forEach((w,i)=>w.split("-").forEach((x,j)=>o.push({t:x,sp:i>0&&j===0,v:vowel(x)})));return o};
-SETS.forEach(s=>{s.syl=s.p.map(parse);s.n=s.syl[0].length});
+@@SYLLABLES@@
+// From src/rhymes.txt. end = position of the stressed syllable from the end.
+const SETS=@@SETS@@;
+SETS.forEach(s=>{s.syl=s.p.map(syllables);s.n=s.syl[0].length});
 const COL=["#ffc61a","#ff6a45","#2cc9b8","#ff8fbd","#8fb8ff"],INK="#17120e",CREAM="#fff6e2";
 let bars=[];
 const build=sets=>{bars=sets.flatMap((s,k)=>s.syl.map(y=>({y,s,c:COL[k%COL.length]})))};
 
 // Drawing: beat position b (0 = first beat of bar 0, negative = count-in)
-const rr=(g,x,y,w,h,r,f)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=f;g.fill()};
+// arcTo, not roundRect: the WebView that ships with Android 11 has no roundRect.
+const rr=(g,x,y,w,h,r,f)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fillStyle=f;g.fill()};
 const width=(g,y)=>{let w=0;for(const s of y)w+=g.measureText((s.sp?" ":"")+s.t).width;return w};
 function syls(g,y,cx,base,max,size,paint){
   g.font=`800 ${size}px BC`;let w=width(g,y);
@@ -146,10 +136,10 @@ function master(ac){const c=ac.createDynamicsCompressor(),g=ac.createGain();c.th
 
 {
 const $=x=>document.getElementById(x),cv=$("c"),g=cv.getContext("2d"),bpm=$("bpm");
-const LV=[["5 pantig",5],["6 pantig",6],["8 pantig",8],["Lahat",0]];
-let lv=0,ac=null,play=null,t0=0,next=0,timer=0;
-try{const o=JSON.parse(localStorage.multibara||"{}");if(o.lv>=0&&o.lv<4)lv=o.lv;if(o.bpm)bpm.value=o.bpm}catch{}
-const save=()=>{try{localStorage.multibara=JSON.stringify({lv,bpm:+bpm.value})}catch{}};
+const LV=[["5",5],["6",6],["7",7],["8",8],["Lahat",0]];
+let lv=4,ac=null,play=null,t0=0,next=0,timer=0;
+try{const o=JSON.parse(localStorage.multibara2||"{}");if(o.lv>=0&&o.lv<5)lv=o.lv;if(o.bpm)bpm.value=o.bpm}catch{}
+const save=()=>{try{localStorage.multibara2=JSON.stringify({lv,bpm:+bpm.value})}catch{}};
 const pool=()=>SETS.filter(s=>!LV[lv][1]||s.n===LV[lv][1]);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const beat=()=>60/bpm.value;
@@ -168,9 +158,10 @@ $("play").onclick=cv.onclick=toggle;
 $("mix").onclick=()=>{build(shuffle(pool()));again()};
 $("lv").innerHTML=LV.map((l,i)=>`<button data-i="${i}">${l[0]}</button>`).join("");
 const mark=()=>document.querySelectorAll("#lv button").forEach((b,i)=>b.setAttribute("aria-pressed",i===lv));
-$("lv").onclick=e=>{const b=e.target.closest("button");if(!b)return;lv=+b.dataset.i;mark();save();build(pool());again()};
+$("lv").onclick=e=>{const b=e.target.closest("button");if(!b)return;lv=+b.dataset.i;mark();save();build(shuffle(pool()));again()};
 const bo=()=>{$("bo").textContent=bpm.value+" BPM"};
 bpm.oninput=bo;bpm.onchange=()=>{save();if(ac)again()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&ac)stop()});
 const YT=[
  ["F3MFKmBVoSw","Loonie's Freestyle with Apekz & Smugglaz","Freestyle na Pinoy"],
  ["-h6LscRsP0c","Loonie Top 10 Freestyle","Koleksyon ng punchline"],
@@ -181,7 +172,7 @@ const YT=[
  ["qHAg4lV1xN0","Freestyle Word Mixer","Freestyle game na may random words, Ingles"],
  ["mYStF0goMWY","Freestyle rap with words, training beat #021","Beat na may mga salita, Ingles"]];
 $("yt").innerHTML=YT.map(y=>`<li><a href="https://www.youtube.com/watch?v=${y[0]}" target="_blank" rel="noopener"><b>${y[1].replace(/&/g,"&amp;")}</b>${y[2]}</a></li>`).join("");
-build(pool());mark();bo();idle();
+build(shuffle(pool()));mark();bo();idle();
 Promise.all(["68px Bungee","800 60px BC","600 40px BC"].map(f=>document.fonts.load(f))).then(()=>{if(!ac)idle()});
 }
 </script></body></html>

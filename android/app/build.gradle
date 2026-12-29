@@ -1,0 +1,17 @@
+plugins { id "com.android.application" }
+android {
+    namespace "com.multibara.app"
+    compileSdk 30
+    defaultConfig {
+        applicationId "com.multibara.app"
+        minSdk 26
+        targetSdk 30          // Android 11
+        versionCode 1
+        versionName "1.0"
+    }
+    // Shared debug key, so a rebuilt APK installs over the old one. Google Play needs your own private key.
+    signingConfigs { debug { storeFile file("debug.keystore"); storePassword "android"; keyAlias "androiddebugkey"; keyPassword "android" } }
+    buildTypes { release { signingConfig signingConfigs.debug } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    lint { disable "ExpiredTargetSdkVersion" }
+}

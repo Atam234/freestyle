@@ -1,0 +1,126 @@
+# Isang set bawat linya: diin mula sa dulo (1 = huling pantig, 2 = ikalawa sa huli) | apat na parirala
+2|sunog ang langit/buhos ang galit/gutom at sakit/lunod sa awit
+2|pinagdaanan/tinatawanan/hinahangaan/pinagbayaran
+1|piso sa bulsa/dito nagmula/ginto ang tula/siko sa mukha
+1|malakas ang dating/talagang magaling/basag na salamin/hatak ng patalim
+2|bigat ng sentensya/tibay ng depensa/kinang ng presensya/linaw ng esensya
+2|utak abugado/bungad barumbado/buhay kalkulado/sulat na burado
+2|mabigat na katanungan/malinaw na kasagutan/mahirap na katapusan/magilas na katauhan
+2|himala ng kalawakan/hiwaga ng kapalaran/biyaya ng kalayaan/bihasa sa karagatan
+2|kinatatakutan/pinaglalaruan/pinagpapaguran/pinagtataguan
+2|mailap ang tulog/matibay ang tuhod/malinaw ang punto/mabigat ang buhos
+2|wasak ang langit/hanap ang awit/dahas at galit/lakas ng kapit
+1|tapang at galing/sagad ang lambing/lakas ng dating/talas ng talim
+1|bakas ng dahas/wasak ang antas/hanap ang landas/lahat ng batas
+2|lahat ng kulay/sarap ng buhay/tatag at husay/tapat at tunay
+1|lakas ng putok/hampas at suntok/wasak at bulok/sagad sa tuktok
+2|lakas ng hamon/hampas ng alon/patak ng lason/bakas ng dahon
+2|alab ng diwa/talas ng dila/patak ng tinta/wagas na wika
+2|hanap ang himig/lakas ng bisig/tapang ng tinig/wagas na titig
+2|hanap ay piso/laban sa bisyo/lakas ng pito/bagsak sa silo
+1|kinang ng galing/silaw sa dating/hina ng lambing/hiwa ng talim
+1|bihag ng dahas/iwan ang bakas/sira ang batas/ilaw ng landas
+2|bigat ng bala/diwa ng bata/hiwa ng pala/iwas sa sala
+2|hirap ng buhay/tibay at husay/kislap ng kulay/ikaw ang tunay
+1|hila ng lupa/bida sa tula/sira ang mukha/bigat ng bulsa
+2|himas sa ulo/bihag ang puso/linaw ng punto/bilang ng pulso
+1|sigaw at suntok/kidlat at putok/silaw sa tuktok/sila ay bulok
+1|siklab sa dilim/bigat ng dibdib/hiwa ng tinik/sigaw ng bibig
+2|ugat ng galit/bukas ang langit/husay ng awit/gutay ang kapit
+2|ulan ng bala/buhay ng bata/kuha ang tama/luha ng sala
+1|usad sa landas/butas ang batas/luha at dahas/kupas na bakas
+1|luha sa lupa/buhay na tula/butas ang bulsa/hugas ang mukha
+2|utak at puso/husay ng guro/sugat sa ulo/bukas ang punto
+2|uhaw sa hamon/usad ng alon/luha ng lason/ugat at dahon
+1|buwan sa dilim/uhaw ang bibig/sugat ng tinik/butas ang dibdib
+1|talim ng dahas/gabi sa landas/panig ng batas/pait ng bakas
+2|hari ng bala/awit ng bata/sakit ng tama/bahid ng sala
+1|hari ng tula/langit at lupa/tali ang bulsa/galit ang mukha
+2|awit at himig/galing ng bisig/sabik sa titig/lambing ng tinig
+2|hari at bida/talim ng dila/langit ng diwa/galing sa wika
+2|dulo ng buhay/puno ng kulay/puso at husay/guro ang tunay
+2|dugo sa puso/usok sa ulo/turo ng guro/bugso ng pulso
+2|ugong ng alon/puno ng dahon/ubos ang lason/tugon sa hamon
+1|lunod sa dilim/kurot sa dibdib/gutom ang bibig/tusok ng tinik
+2|guro ng wika/puso at diwa/tukso ng dila/puno ng tinta
+2|apoy sa langit/lason ng galit/abot ang awit/takot at sakit
+1|hamon ng landas/lason ng dahas/abo ang bakas/takot sa batas
+1|sagot ay suntok/talon sa tuktok/kahoy na bulok/takot sa putok
+1|apoy sa dilim/kabog ng dibdib/balot ng tinik/lason sa bibig
+2|silong ng langit/kirot at galit/ritmo ng awit/limot ang sakit
+2|ginto ang puso/hilo ang ulo/sino ang guro/ritmo ng pulso
+2|ritmo ng buhay/ginto ang kulay/kilos at husay/sino ang tunay
+2|tinig at awit/dilim ng langit/tindi ng galit/higpit ng kapit
+1|tindi ng suntok/tindig sa tuktok/ngipin na bulok/init ng putok
+2|hari ng kalye/galing sa arte/panig at parte/saksi ang klase
+2|husay sa arte/buhay sa kalye/usap ng klase/tunay na parte
+2|sinusubukan/tinutulungan/hinuhulugan/tinutuluyan
+2|iniiwasan/tinitirahan/pinipilahan/binibilangan
+2|tinititigan/sinisilipan/hinihiritan/kinikilingan
+2|ginagabayan/binabayaran/inaabangan/hinahawakan
+2|sinasabayan/hinaharangan/tinatakasan/kinakabahan
+1|tanong at solusyon/abot ang konklusyon/apoy at polusyon/laro ng produksyon
+1|hanap ng koneksyon/lakas ng proteksyon/laman ng koleksyon/wagas na propesyon
+1|bigat ng depresyon/linaw ng ekspresyon/ingay ng eleksyon/hirap ng seleksyon
+1|husay sa posisyon/lunas sa kondisyon/utang na komisyon/ugat ng kolisyon
+1|utak ng kriminal/buhay na digital/sugat na pisikal/ulat na kritikal
+2|utak ng gigante/husay sa diskarte/tunay na brilyante/bukas ang biyahe
+2|apoy ng bombero/bato sa sombrero/tao sa konsyerto/laro ng torero
+2|bihag ng misteryo/tibay ng imperyo/hiyaw ng tindero/linaw ng kriteryo
+2|kamay ng artista/wagas na malisya/lahat ng balita/lakas ng pabrika
+2|hanap ay hustisya/takas sa pulisya/landas ng turista/anak na ulila
+2|gulo sa konsensya/puno ng sorpresa/tukso ng promesa/puso ng kondesa
+1|bilang ang sandali/hila ng salapi/ikaw ang katabi/hirap ng kapatid
+2|matalim ang dila/malalim ang diwa/magaling ang bida/masakit na wika
+2|matindi ang hamon/malinis ang dahon/masidhi ang alon/malihim na lason
+1|malupit ang suntok/matulis ang tuktok/masungit na putok/maputik at bulok
+2|madugo ang langit/mausok ang galit/mapusok ang awit/mabuo ang kapit
+1|mabagsik ang mukha/magaling ang tula/malamig ang lupa/malaki ang bulsa
+1|malakas ang putok/matapang ang suntok/mataas ang tuktok/malansa at bulok
+2|matapat ang puso/maalam ang guro/matatag ang pulso/maganda ang punto
+2|malinaw ang langit/mabigat ang galit/mahirap ang awit/matibay ang kapit
+1|maingay ang bibig/mabigat ang dibdib/magiba sa dilim/mahiwa ng tinik
+2|mabigat ang hamon/malinaw ang alon/mabisa ang lason/masilaw sa hapon
+1|malihis sa landas/matindi ang dahas/mahigpit ang batas/maliit ang bakas
+2|malawak ang langit/maalab ang galit/maganda ang awit/madalas ang sakit
+2|malamig ang tinig/matalim ang titig/magaling ang himig/masakit ang bisig
+2|mahusay ang himig/matunaw sa titig/masugat ang bisig/maumay sa tinig
+2|matuyo ang tinta/mapurol ang dila/mabuo ang diwa/matuto ng wika
+1|masunog ang lupa/mapuno ang bulsa/mabuo ang tula/madugo ang mukha
+2|matulin ang pulso/mabuti ang puso/masungit ang guro/maputi ang ulo
+2|matindi ang sunog/maitim ang usok/masikip ang sulok/malihim na utos
+2|makulay ang buhay/matulad sa tunay/maulap ang kulay/masukat ang husay
+1|matakot sa dilim/maapoy ang dibdib/mabalot ng tinik/malason ang bibig
+1|malabo ang mata/mabago ang bansa/matapos ang kanta/matakot sa banta
+1|husay at dedikasyon/tunay na destinasyon/utak sa meditasyon/bulag na estimasyon
+1|bunga ng desperasyon/tula ng henerasyon/bukas ang selebrasyon/tunay na rebelasyon
+1|hanap ay inspirasyon/basag ang limitasyon/hamak na imitasyon/tanggap ang imbitasyon
+1|bigat ng kompensasyon/hirap ng operasyon/linaw ng konsentrasyon/hina ng konserbasyon
+1|tibay ng abilidad/bilang ng pasilidad/hirap ng aktibidad/bigat ng agilidad
+1|sakit ng realidad/galing ng mentalidad/panig ng legalidad/pait ng penalidad
+1|tapos ang formalidad/hamon sa moralidad/takot sa normalidad/amo ng lokalidad
+2|husay na nominado/utak na komplikado/kulay na kombinado/bukas na dominado
+2|hari ay respetado/langit ay reserbado/galit na desperado/awit na preserbado
+2|pilak na enkantado/sila ay demandado/bigla ay desmayado/isla na rematado
+2|lahat ay importante/hangal at ignorante/bayad na informante/hawak ang libro't arte
+2|dasal ng pasahero/apat na kabalyero/kamay ng panadero/yabang ng babaero
+1|hari ng kadiliman/awit ng kagitingan/galing sa kabilisan/galit at katindihan
+2|bunga ng kahirapan/luha ng kahinaan/tula ng kalikasan/tunay na kasiyahan
+1|bigat ng kalamangan/ilaw ng kagandahan/tibay ng kasamahan/hila ng kalakasan
+1|dulo ng kaguluhan/turo ng kahulugan/puso ng kasukdulan/bugso ng kapusukan
+2|hamon ng katapusan/sagot sa katanungan/abot ang kasagutan/anyo ng katauhan
+1|naglalakad sa dilim/nasasaktan ang dibdib/natatakpan ng tinik/nagsasara ang bibig
+2|nagaalab ang diwa/naglalaban ang bida/nagbabaga ang dila/nasasayang ang tinta
+2|nagliliyab ang puso/naghihintay ang guro/nagbibilang ng pulso/nagbibigay ng punto
+2|lumalaban sa agos/tumatakas sa gapos/bumabagsak ang ayos/sumasagad ang galos
+2|sumasabog ang bala/tumatakbo ang bata/umaahon sa sala/bumabato ng tama
+1|humahalik sa lupa/kumakapit sa tula/sumasakit ang mukha/sumasabit sa bulsa
+2|lumiliyab ang langit/sumisigaw sa galit/humihiram ng awit/tumitibay ang kapit
+1|umuulan ng suntok/pumupunta sa tuktok/sumusugat ang putok/lumulutang ang bulok
+1|tumutubo sa lupa/sumusuntok sa mukha/bumubuo ng tula/lumulusot sa bulsa
+1|tumitibok ang dibdib/sumisilong sa dilim/bumibilog ang bibig/kumikirot ang tinik
+2|mahirap na karanasan/mabigat na kasalanan/malinaw na karapatan/masikap na kabataan
+2|malawak na kapatagan/malakas na kayabangan/matatag na kalayaan/marahas na kamatayan
+1|mabigat na kahulugan/malinaw na kasukdulan/mahirap na kaguluhan/masigla na kapusukan
+1|matindi na kadiliman/malinis na kagitingan/mahigpit na katindihan/maliksi na kabilisan
+2|malawak na kalikasan/matagal na kahirapan/maalab na kasiyahan/masaklap na kahinaan
